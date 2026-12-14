@@ -1,6 +1,5 @@
 """PlantIQ backend: receives ESP32 POSTs, serves the latest reading to the app.
-Run:  cd backend && python3 -m uvicorn main:app --host 0.0.0.0 --port 8000
-(--host 0.0.0.0 is required so the ESP32 and your phone can reach it.)
+Run:  python3 -m uvicorn main:app --host 0.0.0.0 --port 8000
 """
 import time
 from fastapi import FastAPI

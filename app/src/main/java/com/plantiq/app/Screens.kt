@@ -209,6 +209,7 @@ private fun SettingsScreen(vm: PlantViewModel) {
     val species by vm.species.collectAsState()
     val voice by vm.voiceOn.collectAsState()
     val cooldown by vm.cooldownSec.collectAsState()
+    val notify by vm.notifyOn.collectAsState()
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Settings", fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Card2(Modifier.fillMaxWidth()) {
@@ -221,8 +222,13 @@ private fun SettingsScreen(vm: PlantViewModel) {
         }
         Card2(Modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("Greet people who come near", fontWeight = FontWeight.Medium)
+                Text("Speak when someone comes near", fontWeight = FontWeight.Medium)
                 Switch(checked = voice, onCheckedChange = { vm.setVoice(it) })
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text("Notify when someone is near", fontWeight = FontWeight.Medium)
+                Switch(checked = notify, onCheckedChange = { vm.setNotify(it) })
             }
             Spacer(Modifier.height(8.dp))
             Text("Wait at least $cooldown s between greetings", color = Gray, fontSize = 12.sp)
